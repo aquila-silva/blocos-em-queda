@@ -1,0 +1,16 @@
+*{
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+body{
+    background-color: gray;
+}
+
+nav ul{
+    display: flex;
+    flex-direction: row;
+    list-style: none;
+}nav ul li {
+
+}
