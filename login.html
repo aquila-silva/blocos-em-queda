@@ -1,11 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-br">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/login.css">
+    <script src="js/main.js" type="module" defer></script>
     <title>Document</title>
 </head>
 <body>
-    
+
+ 
+    <div class="container-central">
+        
+        <div class="abas">
+            <h3 id="hLogin" class="aba-login">Entrar</h3>
+            <h3 id="hCadastro" class="aba-cadastro">Cadastre - se</h3>
+        </div>
+
+        <div class="cadastro" id="cadastro">
+            <div class="form" id="cadastroForm">
+                <form>
+                    <div>
+                        <label for="usuarioCadastro">Usuario: </label>
+                        <input type="text" name="usuarioCadastro" id="usuarioCadastro">
+                    </div>
+                    <div>
+                        <label for="senhaCadastro">Senha: </label>
+                        <input type="password" name="senhaCadastro" id="senhaCadastro">
+                    </div>
+                    <div>
+                        <input type="button" value="Cadastrar" id="btnCadastro">
+                    </div>
+                    <p id="txtCadastro"></p>
+                </form>
+            </div>
+        </div>
+
+
+        <div class="login" id="login">
+            <div class="form" id="loginForm">
+                <form>
+                    <div>
+                        <label for="usuarioLogin">Usuario: </label>
+
+                        <input type="text" name="usuarioLogin" id="usuarioLogin">
+                    </div>
+                    <div>
+                        <label for="senhaLogin">Senha: </label>
+
+                        <input type="password" name="senhaLogin" id="senhaLogin">
+                    </div>
+                    <div>
+                        <input type="button" value="Entrar" id="btnEntrar">
+                        <p id="txtLogin"></p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+
 </body>
 </html>
