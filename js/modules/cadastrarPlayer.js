@@ -43,12 +43,12 @@ export function autenticarUsuario(nomeUsuario, senha) {
 
     const usuarios = obterUsuarios();
 
-    for (let indice = 0; indice < usuarios.length; indice++) {
+    for (let i = 0; i < usuarios.length; i++) {
         if (
-            usuarios[indice].name.toLowerCase() === nomeLimpo.toLowerCase() &&
-            usuarios[indice].pass === senha
+            usuarios[i].name.toLowerCase() === nomeLimpo.toLowerCase() &&
+            usuarios[i].pass === senha
         ) {
-            return usuarios[indice].name;
+            return usuarios[i].name;
         }
     }
 
