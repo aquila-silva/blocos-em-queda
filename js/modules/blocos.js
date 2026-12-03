@@ -1,5 +1,5 @@
 const COLUNAS = 10;
-const COLUNAS_PREVIEW = 5;
+const COLUNAS_PREVIEW = 6;
 let gradeAtual;
 let previewAtual;
 let blocoAtual = null;
@@ -143,7 +143,9 @@ function limparCelula(celula) {
 
 function limparPreview() {
     for (let i = 0; i < previewAtual.children.length; i++) {
-        limparCelula(previewAtual.children[i]);
+        const celula = previewAtual.children[i];
+        limparCelula(celula);
+        celula.style.transform = "";
     }
 }
 
@@ -151,8 +153,12 @@ function desenharProximoBloco() {
     limparPreview();
 
     const quantidadeLinhasPreview = previewAtual.children.length / COLUNAS_PREVIEW;
-    const linhaInicial = Math.round((quantidadeLinhasPreview - blocoProximo.altura) / 2);
-    const colunaInicial = Math.round((COLUNAS_PREVIEW - blocoProximo.largura) / 2);
+    const espacoVertical = quantidadeLinhasPreview - blocoProximo.altura;
+    const espacoHorizontal = COLUNAS_PREVIEW - blocoProximo.largura;
+    const linhaInicial = Math.floor(espacoVertical / 2);
+    const colunaInicial = Math.floor(espacoHorizontal / 2);
+    const deslocamentoVertical = espacoVertical % 2 === 0 ? 0 : 50;
+    const deslocamentoHorizontal = espacoHorizontal % 2 === 0 ? 0 : 50;
 
     for (let i = 0; i < blocoProximo.posicoes.length; i++) {
         const linha = linhaInicial + blocoProximo.posicoes[i][0];
@@ -162,6 +168,7 @@ function desenharProximoBloco() {
 
         celula.classList.add("destacada");
         celula.classList.add(blocoProximo.cor);
+        celula.style.transform = `translate(${deslocamentoHorizontal}%, ${deslocamentoVertical}%)`;
     }
 }
 
