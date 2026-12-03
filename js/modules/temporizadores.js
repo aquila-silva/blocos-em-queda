@@ -1,18 +1,57 @@
-let timerBlocoId;
+let intervaloPartida = null;
+let intervaloDescida = null;
+let segundosPartida = 0;
+let elementoTempo;
 
-export function descerBLoco(arrayDoBloco){
+function atualizarTempo() {
+    const minutos = Math.floor(segundosPartida / 60);
+    const segundos = segundosPartida % 60;
 
-    timerBlocoId(function(){
-        descidaTemporizada(arrayDoBloco);
-        }, 300);
-
+    elementoTempo.textContent =
+        String(minutos).padStart(2, "0") + ":" + String(segundos).padStart(2, "0");
 }
 
-function descidaTemporizada(arrayDoBloco){
-
-    for(let i = 0; i<arrayDoBloco.length; i++){
-        if(arrayDoBloco[i] < 190)
-            arrayDoBloco[i] += 10;
+export function iniciarContagemPartida(elemento) {
+    if (intervaloPartida !== null) {
+        return;
     }
 
+    elementoTempo = elemento;
+    atualizarTempo();
+
+    intervaloPartida = setInterval(function () {
+        segundosPartida++;
+        atualizarTempo();
+    }, 1000);
+}
+
+export function iniciarDescidaBloco(descerBloco, nivel) {
+    if (intervaloDescida !== null) {
+        return;
+    }
+
+    let velocidade = 700;
+
+    if (nivel === "facil") {
+        velocidade = 1000;
+    } else if (nivel === "dificil") {
+        velocidade = 350;
+    }
+
+    intervaloDescida = setInterval(function () {
+        if (!descerBloco()) {
+            pararDescidaBloco();
+        }
+    }, velocidade);
+}
+
+export function pararDescidaBloco() {
+    clearInterval(intervaloDescida);
+    intervaloDescida = null;
+}
+
+export function pausarTemporizadores() {
+    clearInterval(intervaloPartida);
+    intervaloPartida = null;
+    pararDescidaBloco();
 }
