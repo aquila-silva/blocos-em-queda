@@ -68,6 +68,7 @@ if (paginaDoJogo && usuarioLogado !== null) {
     const overlayFimDeJogo = document.getElementById("fimDeJogo");
     const pontuacaoFinal = document.getElementById("pontuacaoFinal");
     const botaoNovaPartida = document.getElementById("btnNovaPartida");
+    const botaoNaoJogarNovamente = document.getElementById("btnNaoJogarNovamente");
     const botaoEncerrar = document.getElementById("btnEncerrar");
     const botaoEsquerda = document.getElementById("btnEsquerda");
     const botaoDireita = document.getElementById("btnDireita");
@@ -281,6 +282,11 @@ if (paginaDoJogo && usuarioLogado !== null) {
         if (iniciarPartida()) {
             botaoIniciar.focus();
         }
+    });
+
+    botaoNaoJogarNovamente.addEventListener("click", function () {
+        reiniciarPartida();
+        botaoIniciar.focus();
     });
 
     botaoPlacar.addEventListener("click", function () {
