@@ -92,6 +92,18 @@ nav ul li .btn-sair:hover {
     background-color: #a6dc53;
 }
 
+#btnResetar:hover {
+    border-color: #e74c3c;
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+#btnEncerrar:hover {
+    border-color: #e74c3c;
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
 nav ul .nav-logout {
     position: absolute;
     top: 50%;
