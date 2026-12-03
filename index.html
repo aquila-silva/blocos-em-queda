@@ -8,12 +8,21 @@
     <title>Document</title>
 </head>
 <body>
-    <nav>
+    <nav aria-label="Menu principal">
         <ul>
-            <li><button>Iniciar</button></li>
-            <li><button>Pausar</button></li>
-            <li><button>Encerrar</button></li>
+            <li class="nav-dificuldade">
+                <label for="nivelDificuldade">Nível</label>
+                <select id="nivelDificuldade" name="nivelDificuldade">
+                    <option value="facil">Fácil</option>
+                    <option value="medio" selected>Médio</option>
+                    <option value="dificil">Difícil</option>
+                </select>
+            </li>
+            <li><button id="btnIniciar">Iniciar</button></li>
+            <li><button id="btnPausar">Pausar</button></li>
             <li><button>Placar</button></li>
+            <li class="nav-tempo">Tempo: <span id="tempoPartida">00:00</span></li>
+            <li class="nav-logout"><button id="btnEncerrar" class="btn-sair">Sair</button></li>
         </ul>
     </nav>
 
