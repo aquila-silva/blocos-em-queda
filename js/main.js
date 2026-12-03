@@ -15,6 +15,12 @@ import {
     pararDescidaRapida,
     reiniciarTemporizadores
 } from "./modules/temporizadores.js";
+import {
+    tocarSomDescida,
+    tocarSomFimDeJogo,
+    tocarSomInicioPartida,
+    tocarSomLinhaCompleta
+} from "./modules/efeitosSonoros.js";
 
 const paginaAtual = window.location.pathname;
 
@@ -29,6 +35,7 @@ if (paginaAtual.endsWith("/login.html")) {
 if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
 
     const containerJogo = document.querySelector(".grid-container");
+    const containerPreview = document.querySelector(".preview-container");
     const botaoIniciar = document.getElementById("btnIniciar");
     const botaoPausar = document.getElementById("btnPausar");
     const botaoResetar = document.getElementById("btnResetar");
@@ -82,7 +89,7 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
     }
 
     function reiniciarPartida() {
-        blocos.reiniciar(containerJogo);
+        blocos.reiniciar(containerJogo, containerPreview);
         reiniciarTemporizadores(tempoPartida);
         pontuacao = 0;
         textoPontuacao.textContent = pontuacao;
@@ -107,8 +114,9 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
 
         if (!partidaIniciada) {
             usuarioDaPartida = obterSessao();
-            blocos.iniciar(containerJogo);
+            blocos.iniciar(containerJogo, containerPreview);
             partidaIniciada = true;
+            tocarSomInicioPartida();
         }
 
         partidaPausada = false;
@@ -119,10 +127,19 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
 
     function descerBloco() {
         const resultado = blocos.descer();
+        if (resultado.blocoDesceu) {
+            tocarSomDescida();
+        }
+
+        if (resultado.linhasCompletas > 0) {
+            tocarSomLinhaCompleta();
+        }
+
         pontuacao += resultado.linhasCompletas * 10;
         textoPontuacao.textContent = pontuacao;
 
         if (resultado.fimDeJogo) {
+            tocarSomFimDeJogo();
             partidaPausada = true;
             jogoEncerrado = true;
             botaoIniciar.disabled = true;

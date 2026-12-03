@@ -1,6 +1,9 @@
 const COLUNAS = 10;
+const COLUNAS_PREVIEW = 6;
 let gradeAtual;
+let previewAtual;
 let blocoAtual = null;
+let blocoProximo = null;
 const coresDosBlocos = ["bloco-verde", "bloco-azul", "bloco-vermelho"];
 
 const formatosDosBlocos = [
@@ -138,6 +141,30 @@ function limparCelula(celula) {
     }
 }
 
+function limparPreview() {
+    for (let i = 0; i < previewAtual.children.length; i++) {
+        limparCelula(previewAtual.children[i]);
+    }
+}
+
+function desenharProximoBloco() {
+    limparPreview();
+
+    const quantidadeLinhasPreview = previewAtual.children.length / COLUNAS_PREVIEW;
+    const linhaInicial = Math.floor((quantidadeLinhasPreview - blocoProximo.altura) / 2);
+    const colunaInicial = Math.floor((COLUNAS_PREVIEW - blocoProximo.largura) / 2);
+
+    for (let i = 0; i < blocoProximo.posicoes.length; i++) {
+        const linha = linhaInicial + blocoProximo.posicoes[i][0];
+        const coluna = colunaInicial + blocoProximo.posicoes[i][1];
+        const indiceCelula = linha * COLUNAS_PREVIEW + coluna;
+        const celula = previewAtual.children[indiceCelula];
+
+        celula.classList.add("destacada");
+        celula.classList.add(blocoProximo.cor);
+    }
+}
+
 function removerLinha(linha) {
     for (let linhaAtual = linha; linhaAtual > 0; linhaAtual--) {
         for (let coluna = 0; coluna < COLUNAS; coluna++) {
@@ -258,47 +285,61 @@ function rotacionar() {
     return moverPara(novaLinha, novaColuna, novasPosicoes, novaLargura, novaAltura);
 }
 
-function iniciar(containerGrade) {
+function iniciar(containerGrade, containerPreview) {
     gradeAtual = containerGrade;
+    previewAtual = containerPreview;
     blocoAtual = criarBloco();
     desenharBloco();
+    blocoProximo = criarBloco();
+    desenharProximoBloco();
     return blocoAtual;
 }
 
-function reiniciar(containerGrade) {
+function reiniciar(containerGrade, containerPreview) {
     gradeAtual = containerGrade;
+    previewAtual = containerPreview;
     blocoAtual = null;
+    blocoProximo = null;
 
     for (let i = 0; i < gradeAtual.children.length; i++) {
         limparCelula(gradeAtual.children[i]);
     }
+
+    limparPreview();
 }
 
 function descer() {
     if (blocoAtual === null) {
         return {
             fimDeJogo: true,
-            linhasCompletas: 0
+            linhasCompletas: 0,
+            blocoDesceu: false
         };
     }
 
     if (!podeDescer()) {
         fixarBloco();
         const linhasCompletas = limparLinhasCompletas();
-        blocoAtual = criarBloco();
+        blocoAtual = blocoProximo;
 
         if (!podeCriarBloco(blocoAtual)) {
             blocoAtual = null;
+            blocoProximo = null;
+            limparPreview();
             return {
                 fimDeJogo: true,
-                linhasCompletas: linhasCompletas
+                linhasCompletas: linhasCompletas,
+                blocoDesceu: false
             };
         }
 
         desenharBloco();
+        blocoProximo = criarBloco();
+        desenharProximoBloco();
         return {
             fimDeJogo: false,
-            linhasCompletas: linhasCompletas
+            linhasCompletas: linhasCompletas,
+            blocoDesceu: false
         };
     }
 
@@ -307,7 +348,8 @@ function descer() {
     desenharBloco();
     return {
         fimDeJogo: false,
-        linhasCompletas: 0
+        linhasCompletas: 0,
+        blocoDesceu: true
     };
 }
 
