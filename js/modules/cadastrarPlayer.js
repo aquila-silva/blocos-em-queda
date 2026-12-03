@@ -1,58 +1,56 @@
+import { obterUsuarios, salvarUsuarios } from "./localStorage.js";
 
+export function cadastrarUsuario(nomeUsuario, senha) {
+    const nomeLimpo = nomeUsuario.trim();
 
-function cadastrarUsuario( elementoUsuarioDigitado, elementoSenhaDigitada, elementoParagrafo){
-    
-    const newUser = document.getElementById(elementoUsuarioDigitado).value;
-    const newPass = document.getElementById(elementoSenhaDigitada).value;
+    if (nomeLimpo === "" || senha.trim() === "") {
+        return {
+            sucesso: false,
+            mensagem: "Preencha o usuário e a senha."
+        };
+    }
 
-    const txtCadastro = document.getElementById(elementoParagrafo);
+    const usuarios = obterUsuarios();
 
-    if(newUser == "" || newPass == ""){
-        txtCadastro.style.color = "Red";
-        txtCadastro.innerHTML = "Cadastro Inválido<br>Preencha Todos os Campos"
-        return;
-    }else{
-        cadastrosLocal = localStorage.getItem("usuariosTetris");
-
-        if(cadastrosLocal === null){
-
-            cadastrosLocal = [];
-
-            novoCadastro = {name: newUser, pass: newPass};
-            cadastrosLocal.push(novoCadastro);
-
-            localStorage.setItem("usuariosLDT", JSON.stringify(cadastrosLocal));
-            
-            txtCadastro.innerHTML ="Cadastro Realizado com Sucesso";
-            txtCadastro.style.color = "Lightgreen";
-
-            return;
-
-        }else{
-            cadastrosLocal = JSON.parse(localStorage.getItem("usuariosTetris"));
-            
-            duplicado = false;
-
-            for(let i = 0; i<cadastrosLocal.length; i++){
-                if(cadastrosLocal[i].name == newUser){
-                    
-                    duplicado = true;
-                }
-            }
-            if(duplicado == true){
-                txtCadastro.innerHTML = "Cadastro Inválido!<br>Usuario já cadastrado"
-                txtCadastro.style.color = "Red"
-                return;
-            }else{
-                
-                novoCadastro = {name: newUser, pass: newPass};
-                cadastrosLocal.push(novoCadastro);
-
-                localStorage.setItem("usuariosTetris", JSON.stringify(cadastrosLocal));
-                txtCadastro.innerHTML ="Cadastro Realizado com Sucesso";
-                txtCadastro.style.color = "Lightgreen";
-            }
-            
+    for (let indice = 0; indice < usuarios.length; indice++) {
+        if (usuarios[indice].name.toLowerCase() === nomeLimpo.toLowerCase()) {
+            return {
+                sucesso: false,
+                mensagem: "Esse usuário já está cadastrado."
+            };
         }
     }
+
+    usuarios.push({
+        name: nomeLimpo,
+        pass: senha
+    });
+
+    salvarUsuarios(usuarios);
+
+    return {
+        sucesso: true,
+        mensagem: "Cadastro realizado. Agora entre com seus dados."
+    };
+}
+
+export function autenticarUsuario(nomeUsuario, senha) {
+    const nomeLimpo = nomeUsuario.trim();
+
+    if (nomeLimpo === "" || senha === "") {
+        return null;
+    }
+
+    const usuarios = obterUsuarios();
+
+    for (let indice = 0; indice < usuarios.length; indice++) {
+        if (
+            usuarios[indice].name.toLowerCase() === nomeLimpo.toLowerCase() &&
+            usuarios[indice].pass === senha
+        ) {
+            return usuarios[indice].name;
+        }
+    }
+
+    return null;
 }
