@@ -11,7 +11,7 @@
     <nav aria-label="Menu principal">
         <ul>
             <li class="nav-dificuldade">
-                <label for="nivelDificuldade">Nível</label>
+                <label for="nivelDificuldade">Nível de Dificuldade</label>
                 <select id="nivelDificuldade" name="nivelDificuldade">
                     <option value="facil">Fácil</option>
                     <option value="medio" selected>Médio</option>
@@ -20,14 +20,17 @@
             </li>
             <li><button id="btnIniciar">Iniciar</button></li>
             <li><button id="btnPausar">Pausar</button></li>
-            <li><button>Placar</button></li>
+            <li><button id="btnPlacar" aria-controls="placarContainer" aria-expanded="false">Placar</button></li>
             <li class="nav-tempo">Tempo: <span id="tempoPartida">00:00</span></li>
+            <li class="nav-pontuacao">Pontos: <span id="pontuacao">0</span></li>
+            <li><button id="btnResetar">Resetar Partida</button></li>
             <li class="nav-logout"><button id="btnEncerrar" class="btn-sair">Sair</button></li>
         </ul>
     </nav>
 
     <div class="container">
 
+        <div class="area-tabuleiro">
         <div class="grid-container" id="grid-container">
             <div></div>
             <div></div>
@@ -231,6 +234,14 @@
             <div></div>
         </div>
 
+        <div class="controles-jogo" aria-label="Controles do jogo">
+            <button id="btnEsquerda" type="button" aria-label="Mover para a esquerda">←</button>
+            <button id="btnDireita" type="button" aria-label="Mover para a direita">→</button>
+            <button id="btnDescer" type="button" aria-label="Descer bloco">↓</button>
+            <button id="btnRotacionar" type="button" aria-label="Rotacionar bloco">↻</button>
+        </div>
+        </div>
+
         <div class="preview-container">
             <div></div>
             <div></div>
@@ -270,6 +281,30 @@
             <div></div>
         </div>
 
+        <aside class="placar-container" id="placarContainer" aria-labelledby="tituloPlacar" hidden>
+            <h2 id="tituloPlacar">Placar</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">Posição</th>
+                        <th scope="col">Jogador</th>
+                        <th scope="col">Pontos</th>
+                        <th scope="col">Tempo</th>
+                    </tr>
+                </thead>
+                <tbody id="corpoPlacar"></tbody>
+            </table>
+            <p id="placarVazio">Nenhuma partida registrada.</p>
+        </aside>
+
+    </div>
+
+    <div class="fim-de-jogo" id="fimDeJogo" role="dialog" aria-modal="true" aria-labelledby="tituloFimDeJogo" aria-describedby="mensagemFimDeJogo" hidden>
+        <div class="fim-de-jogo-painel">
+            <h2 id="tituloFimDeJogo">Fim de jogo</h2>
+            <p id="mensagemFimDeJogo">Sua pontuação: <span id="pontuacaoFinal">0</span></p>
+            <button id="btnNovaPartida" type="button">Jogar novamente</button>
+        </div>
     </div>
 
 </body>
