@@ -166,12 +166,13 @@ nav ul .nav-logout {
     grid-template-columns: repeat(10, 1fr);
     width: max-content;
     margin: auto;
-
+    border: 3px solid #625d68;
+    background-color: #211f26;
 }
 .grid-container>div{
     width: 25px;
     height: 25px;
-    border: 1px solid #331c53;
+    border: 0.5px solid #514c5788;
 }
 
 .controles-jogo {
@@ -206,13 +207,14 @@ nav ul .nav-logout {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
     width: max-content;
+    background-color: #302d35;
     height: max-content;
 }
 
 .preview-container>div{
     width: 15px;
     height: 15px;
-    border: 1px solid #331c53;
+    border: 0.5px solid #514c57;
 }
 
 .placar-container {
