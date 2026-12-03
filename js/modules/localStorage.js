@@ -1,5 +1,6 @@
 const CHAVE_USUARIOS = "usuariosTetris";
 const CHAVE_SESSAO = "sessaoTetris";
+const CHAVE_PLACAR = "placarTetris";
 
 export function obterUsuarios() {
     const usuariosSalvos = localStorage.getItem(CHAVE_USUARIOS);
@@ -33,4 +34,30 @@ export function obterSessao() {
 
 export function encerrarSessao() {
     localStorage.removeItem(CHAVE_SESSAO);
+}
+
+export function obterPlacar() {
+    const placarSalvo = localStorage.getItem(CHAVE_PLACAR);
+
+    if (placarSalvo === null) {
+        return [];
+    }
+
+    return JSON.parse(placarSalvo);
+}
+
+export function salvarPontuacao(nomeUsuario, pontuacao, tempoPartida) {
+    const placar = obterPlacar();
+
+    placar.push({
+        usuario: nomeUsuario,
+        pontuacao: pontuacao,
+        tempoPartida: tempoPartida
+    });
+
+    placar.sort(function (primeiraPontuacao, segundaPontuacao) {
+        return segundaPontuacao.pontuacao - primeiraPontuacao.pontuacao;
+    });
+
+    localStorage.setItem(CHAVE_PLACAR, JSON.stringify(placar));
 }
