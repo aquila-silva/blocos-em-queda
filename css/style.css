@@ -4,25 +4,117 @@
     box-sizing: border-box;
 }
 body{
-    background-color: rgb(207, 216, 250);
+    background-color: #eef5ff;
 }
 
-nav ul{
+nav {
+    background-color: #331c53;
+    padding: 8px 16px;
+}
+
+nav ul {
+    position: relative;
     display: flex;
-    flex-direction: row;
     list-style: none;
     justify-content: center;
-    background-color: black;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
 }
 
-nav ul li{
-    padding: 5px;
+nav ul li {
+    padding: 0;
 }
 
 nav ul li button {
-    padding: 10px;
-    width: max-content;
+    padding: 10px 16px;
+    border: 1px solid #5a3c80;
+    border-radius: 6px;
+    background-color: #5a3c80;
+    color: white;
+    font: inherit;
     cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+nav ul li button:hover {
+    background-color: #74549a;
+    transform: translateY(-1px);
+}
+
+.nav-dificuldade {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #eef5ff;
+    font-size: 0.9rem;
+}
+
+.nav-dificuldade select {
+    padding: 10px 12px;
+    border: 1px solid #5a3c80;
+    border-radius: 6px;
+    background-color: #eef5ff;
+    color: #331c53;
+    font: inherit;
+    cursor: pointer;
+}
+
+.nav-tempo {
+    color: #eef5ff;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.nav-tempo span {
+    color: #b8ef62;
+    font-weight: bold;
+}
+
+nav ul li .btn-sair {
+    border-color: #b8ef62;
+    background-color: #b8ef62;
+    color: #331c53;
+}
+
+nav ul li .btn-sair:hover {
+    background-color: #a6dc53;
+}
+
+nav ul .nav-logout {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}
+
+@media (max-width: 480px) {
+    nav {
+        padding: 8px;
+    }
+
+    nav ul {
+        justify-content: flex-start;
+        gap: 5px;
+        padding-right: 68px;
+    }
+
+    nav ul li button {
+        padding: 9px 10px;
+        font-size: 0.85rem;
+    }
+
+    .nav-dificuldade {
+        font-size: 0.8rem;
+    }
+
+    .nav-dificuldade select {
+        padding: 9px 8px;
+    }
+
+    .nav-tempo {
+        font-size: 0.8rem;
+    }
 }
 
 .container{
@@ -44,7 +136,7 @@ nav ul li button {
 .grid-container>div{
     width: 25px;
     height: 25px;
-    border: 1px solid black;
+    border: 1px solid #331c53;
 }
 
 .preview-container{
@@ -57,9 +149,9 @@ nav ul li button {
 .preview-container>div{
     width: 15px;
     height: 15px;
-    border: 1px solid black;
+    border: 1px solid #331c53;
 }
 
 .destacada{
-    background-color: red;
+    background-color: #b8ef62;
 }
