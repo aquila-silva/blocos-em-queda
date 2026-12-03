@@ -23,7 +23,7 @@ import {
 } from "./modules/efeitosSonoros.js";
 
 const paginaAtual = window.location.pathname;
-const paginaDoJogo = paginaAtual.endsWith("/index.html") || paginaAtual === "/";
+const paginaDoJogo = document.querySelector(".grid-container") !== null;
 const usuarioLogado = obterSessao();
 
 if (paginaAtual.endsWith("/login.html")) {
