@@ -1,5 +1,5 @@
 const COLUNAS = 10;
-const COLUNAS_PREVIEW = 6;
+const COLUNAS_PREVIEW = 5;
 let gradeAtual;
 let previewAtual;
 let blocoAtual = null;
@@ -151,8 +151,8 @@ function desenharProximoBloco() {
     limparPreview();
 
     const quantidadeLinhasPreview = previewAtual.children.length / COLUNAS_PREVIEW;
-    const linhaInicial = Math.floor((quantidadeLinhasPreview - blocoProximo.altura) / 2);
-    const colunaInicial = Math.floor((COLUNAS_PREVIEW - blocoProximo.largura) / 2);
+    const linhaInicial = Math.round((quantidadeLinhasPreview - blocoProximo.altura) / 2);
+    const colunaInicial = Math.round((COLUNAS_PREVIEW - blocoProximo.largura) / 2);
 
     for (let i = 0; i < blocoProximo.posicoes.length; i++) {
         const linha = linhaInicial + blocoProximo.posicoes[i][0];
