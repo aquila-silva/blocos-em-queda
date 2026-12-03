@@ -48,8 +48,23 @@ if (paginaDoJogo && usuarioLogado !== null) {
     const botaoFinalizarPartida = document.getElementById("btnFinalizarPartida");
     const botaoPlacar = document.getElementById("btnPlacar");
     const placarContainer = document.getElementById("placarContainer");
-    const corpoPlacar = document.getElementById("corpoPlacar");
-    const placarVazio = document.getElementById("placarVazio");
+    const placaresPorNivel = [
+        {
+            nivel: "facil",
+            corpo: document.getElementById("corpoPlacarFacil"),
+            mensagemVazia: document.getElementById("placarVazioFacil")
+        },
+        {
+            nivel: "medio",
+            corpo: document.getElementById("corpoPlacarMedio"),
+            mensagemVazia: document.getElementById("placarVazioMedio")
+        },
+        {
+            nivel: "dificil",
+            corpo: document.getElementById("corpoPlacarDificil"),
+            mensagemVazia: document.getElementById("placarVazioDificil")
+        }
+    ];
     const overlayFimDeJogo = document.getElementById("fimDeJogo");
     const pontuacaoFinal = document.getElementById("pontuacaoFinal");
     const botaoNovaPartida = document.getElementById("btnNovaPartida");
@@ -75,28 +90,36 @@ if (paginaDoJogo && usuarioLogado !== null) {
 
     function atualizarTabelaPlacar() {
         const placar = obterPlacar();
-        corpoPlacar.textContent = "";
 
-        for (let indice = 0; indice < placar.length; indice++) {
-            const linha = document.createElement("tr");
-            const posicao = document.createElement("td");
-            const usuario = document.createElement("td");
-            const pontos = document.createElement("td");
-            const tempo = document.createElement("td");
+        for (let indiceNivel = 0; indiceNivel < placaresPorNivel.length; indiceNivel++) {
+            const placarDoNivel = placaresPorNivel[indiceNivel];
+            const pontuacoesDoNivel = placar.filter(function (registro) {
+                return (registro.nivel || "medio") === placarDoNivel.nivel;
+            });
 
-            posicao.textContent = indice + 1;
-            usuario.textContent = placar[indice].usuario;
-            pontos.textContent = placar[indice].pontuacao;
-            tempo.textContent = placar[indice].tempoPartida || "--:--";
+            placarDoNivel.corpo.textContent = "";
 
-            linha.appendChild(posicao);
-            linha.appendChild(usuario);
-            linha.appendChild(pontos);
-            linha.appendChild(tempo);
-            corpoPlacar.appendChild(linha);
+            for (let indice = 0; indice < pontuacoesDoNivel.length; indice++) {
+                const linha = document.createElement("tr");
+                const posicao = document.createElement("td");
+                const usuario = document.createElement("td");
+                const pontos = document.createElement("td");
+                const tempo = document.createElement("td");
+
+                posicao.textContent = indice + 1;
+                usuario.textContent = pontuacoesDoNivel[indice].usuario;
+                pontos.textContent = pontuacoesDoNivel[indice].pontuacao;
+                tempo.textContent = pontuacoesDoNivel[indice].tempoPartida || "--:--";
+
+                linha.appendChild(posicao);
+                linha.appendChild(usuario);
+                linha.appendChild(pontos);
+                linha.appendChild(tempo);
+                placarDoNivel.corpo.appendChild(linha);
+            }
+
+            placarDoNivel.mensagemVazia.hidden = pontuacoesDoNivel.length > 0;
         }
-
-        placarVazio.hidden = placar.length > 0;
     }
 
     function reiniciarPartida() {
