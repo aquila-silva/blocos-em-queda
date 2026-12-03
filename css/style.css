@@ -83,6 +83,16 @@ nav ul li button:hover {
     font-weight: bold;
 }
 
+.nav-boas-vindas {
+    max-width: 240px;
+    overflow: hidden;
+    color: #b8ef62;
+    font-size: 0.9rem;
+    font-weight: bold;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
 nav ul li .btn-sair {
     border-color: #b8ef62;
     background-color: #b8ef62;
@@ -97,6 +107,21 @@ nav ul li .btn-sair:hover {
     border-color: #e74c3c;
     background-color: #e74c3c;
     color: #ffffff;
+}
+
+#btnFinalizarPartida:not(:disabled) {
+    border-color: #a64b51;
+}
+
+#btnFinalizarPartida:not(:disabled):hover {
+    border-color: #e74c3c;
+    background-color: #e74c3c;
+    color: #ffffff;
+}
+
+#btnFinalizarPartida:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
 }
 
 #btnEncerrar:hover {

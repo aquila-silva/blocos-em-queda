@@ -46,13 +46,14 @@ export function obterPlacar() {
     return JSON.parse(placarSalvo);
 }
 
-export function salvarPontuacao(nomeUsuario, pontuacao, tempoPartida) {
+export function salvarPontuacao(nomeUsuario, pontuacao, tempoPartida, nivel) {
     const placar = obterPlacar();
 
     placar.push({
         usuario: nomeUsuario,
         pontuacao: pontuacao,
-        tempoPartida: tempoPartida
+        tempoPartida: tempoPartida,
+        nivel: nivel
     });
 
     placar.sort(function (primeiraPontuacao, segundaPontuacao) {

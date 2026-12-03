@@ -23,6 +23,8 @@ import {
 } from "./modules/efeitosSonoros.js";
 
 const paginaAtual = window.location.pathname;
+const paginaDoJogo = paginaAtual.endsWith("/index.html") || paginaAtual === "/";
+const usuarioLogado = obterSessao();
 
 if (paginaAtual.endsWith("/login.html")) {
     if (obterSessao() !== null) {
@@ -32,13 +34,18 @@ if (paginaAtual.endsWith("/login.html")) {
     }
 }
 
-if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
+if (paginaDoJogo && usuarioLogado === null) {
+    window.location.replace("login.html");
+}
+
+if (paginaDoJogo && usuarioLogado !== null) {
 
     const containerJogo = document.querySelector(".grid-container");
     const containerPreview = document.querySelector(".preview-container");
     const botaoIniciar = document.getElementById("btnIniciar");
     const botaoPausar = document.getElementById("btnPausar");
     const botaoResetar = document.getElementById("btnResetar");
+    const botaoFinalizarPartida = document.getElementById("btnFinalizarPartida");
     const botaoPlacar = document.getElementById("btnPlacar");
     const placarContainer = document.getElementById("placarContainer");
     const corpoPlacar = document.getElementById("corpoPlacar");
@@ -54,6 +61,7 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
     const tempoPartida = document.getElementById("tempoPartida");
     const textoPontuacao = document.getElementById("pontuacao");
     const nivelDificuldade = document.getElementById("nivelDificuldade");
+    const mensagemBoasVindas = document.getElementById("mensagemBoasVindas");
 
     let partidaIniciada = false;
     let partidaPausada = false;
@@ -61,6 +69,9 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
     let pontuacaoSalva = false;
     let pontuacao = 0;
     let usuarioDaPartida = null;
+    let nivelDaPartida = null;
+
+    mensagemBoasVindas.textContent = `Bem-vindo, ${usuarioLogado}!`;
 
     function atualizarTabelaPlacar() {
         const placar = obterPlacar();
@@ -98,8 +109,34 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
         jogoEncerrado = false;
         pontuacaoSalva = false;
         usuarioDaPartida = null;
+        nivelDaPartida = null;
         botaoIniciar.disabled = false;
+        botaoFinalizarPartida.disabled = true;
+        nivelDificuldade.disabled = false;
         overlayFimDeJogo.hidden = true;
+    }
+
+    function finalizarPartida() {
+        if (!partidaIniciada || jogoEncerrado) {
+            return;
+        }
+
+        tocarSomFimDeJogo();
+        partidaPausada = true;
+        jogoEncerrado = true;
+        botaoIniciar.disabled = true;
+        botaoFinalizarPartida.disabled = true;
+        pausarTemporizadores();
+
+        if (!pontuacaoSalva) {
+            salvarPontuacao(usuarioDaPartida, pontuacao, obterTempoPartida(), nivelDaPartida);
+            pontuacaoSalva = true;
+            atualizarTabelaPlacar();
+        }
+
+        pontuacaoFinal.textContent = pontuacao;
+        overlayFimDeJogo.hidden = false;
+        botaoNovaPartida.focus();
     }
 
     function iniciarPartida() {
@@ -114,14 +151,17 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
 
         if (!partidaIniciada) {
             usuarioDaPartida = obterSessao();
+            nivelDaPartida = nivelDificuldade.value;
             blocos.iniciar(containerJogo, containerPreview);
             partidaIniciada = true;
+            botaoFinalizarPartida.disabled = false;
+            nivelDificuldade.disabled = true;
             tocarSomInicioPartida();
         }
 
         partidaPausada = false;
         iniciarContagemPartida(tempoPartida);
-        iniciarDescidaBloco(descerBloco, nivelDificuldade.value);
+        iniciarDescidaBloco(descerBloco, nivelDaPartida);
         return true;
     }
 
@@ -139,20 +179,7 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
         textoPontuacao.textContent = pontuacao;
 
         if (resultado.fimDeJogo) {
-            tocarSomFimDeJogo();
-            partidaPausada = true;
-            jogoEncerrado = true;
-            botaoIniciar.disabled = true;
-
-            if (!pontuacaoSalva) {
-                salvarPontuacao(usuarioDaPartida, pontuacao, obterTempoPartida());
-                pontuacaoSalva = true;
-                atualizarTabelaPlacar();
-            }
-
-            pontuacaoFinal.textContent = pontuacao;
-            overlayFimDeJogo.hidden = false;
-            botaoNovaPartida.focus();
+            finalizarPartida();
             return false;
         }
 
@@ -213,6 +240,16 @@ if (paginaAtual.endsWith("/index.html") || paginaAtual === "/") {
     botaoResetar.addEventListener("click", function () {
         if(confirm("Tem certeza que deseja resetar a partida?\nTodo progresso e pontuações não salvas serão perdidas")){
             reiniciarPartida();
+        }
+    });
+
+    botaoFinalizarPartida.addEventListener("click", function () {
+        if (!partidaIniciada || jogoEncerrado) {
+            return;
+        }
+
+        if (confirm("Tem certeza que deseja encerrar esta partida? A pontuação atual será salva no placar.")) {
+            finalizarPartida();
         }
     });
 
