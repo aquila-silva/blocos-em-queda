@@ -4,11 +4,12 @@
     box-sizing: border-box;
 }
 body{
-    background-color: #eef5ff;
+    color: #e8e5eb;
+    background-color: #29262f;
 }
 
 nav {
-    background-color: #331c53;
+    background-color: #211f26;
     padding: 8px 16px;
 }
 
@@ -28,9 +29,9 @@ nav ul li {
 
 nav ul li button {
     padding: 10px 16px;
-    border: 1px solid #5a3c80;
+    border: 1px solid #514b58;
     border-radius: 0;
-    background-color: #5a3c80;
+    background-color: #45414a;
     color: white;
     font: inherit;
     cursor: pointer;
@@ -38,7 +39,7 @@ nav ul li button {
 }
 
 nav ul li button:hover {
-    background-color: #74549a;
+    background-color: #5b5661;
     transform: translateY(-1px);
 }
 
@@ -46,22 +47,22 @@ nav ul li button:hover {
     display: flex;
     align-items: center;
     gap: 6px;
-    color: #eef5ff;
+    color: #e8e5eb;
     font-size: 0.9rem;
 }
 
 .nav-dificuldade select {
     padding: 10px 12px;
-    border: 1px solid #5a3c80;
+    border: 1px solid #514b58;
     border-radius: 0;
-    background-color: #eef5ff;
-    color: #331c53;
+    background-color: #35313a;
+    color: #f0edf3;
     font: inherit;
     cursor: pointer;
 }
 
 .nav-tempo {
-    color: #eef5ff;
+    color: #e8e5eb;
     font-size: 0.9rem;
     white-space: nowrap;
 }
@@ -72,7 +73,7 @@ nav ul li button:hover {
 }
 
 .nav-pontuacao {
-    color: #eef5ff;
+    color: #e8e5eb;
     font-size: 0.9rem;
     white-space: nowrap;
 }
@@ -85,7 +86,7 @@ nav ul li button:hover {
 nav ul li .btn-sair {
     border-color: #b8ef62;
     background-color: #b8ef62;
-    color: #331c53;
+    color: #29262f;
 }
 
 nav ul li .btn-sair:hover {
@@ -181,9 +182,9 @@ nav ul .nav-logout {
 
 .controles-jogo button {
     min-height: 42px;
-    border: 1px solid #5a3c80;
+    border: 1px solid #514b58;
     border-radius: 0;
-    background-color: #5a3c80;
+    background-color: #45414a;
     color: white;
     font: inherit;
     font-size: 1.2rem;
@@ -192,7 +193,7 @@ nav ul .nav-logout {
 }
 
 .controles-jogo button:hover {
-    background-color: #74549a;
+    background-color: #5b5661;
     transform: translateY(-1px);
 }
 
